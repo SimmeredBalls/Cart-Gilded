@@ -3,65 +3,60 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>The Gilded Goblet | RPG Shop</title>
-    <link rel="stylesheet" href="style.css">
+    <title>The Gilded Goblet</title>
+    <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-    <header>
+
+<header class="main-header">
+    <div class="brand">
         <h1>The Gilded Goblet</h1>
-        <div class="gold-pouch">
-            <span class="coin-icon">💰</span>
-            Your Gold: <span id="gold-display">0</span>G
+        <p class="subtitle">Est. 1422 • Fine Potions & Curios</p>
+    </div>
+
+    <div class="header-right">
+        <div class="gold-coin">
+            <span id="gold-display">1000</span>
         </div>
-        <div class="theme-switch-wrapper">
-            <span class="mode-label">🌙 Night</span>
-            <label class="theme-switch" for="checkbox">
-                <input type="checkbox" id="checkbox" onclick="toggleTheme()" />
-                <div class="slider round"></div>
-            </label>
-            <span class="mode-label">☀️ Day</span>
+        
+        <button id="cart-toggle" class="pouch-trigger">
+            <span id="cart-count">0</span>
+        </button>
+    </div>
+</header>
+
+<main class="shop-container">
+    <input type="text" id="shop-search" placeholder="Seek, and the barman shall find...">
+    <div id="shop-floor"></div>
+</main>
+
+<aside id="cart-panel">
+    <div class="tabs">
+        <button class="tab-btn active" onclick="switchTab('cart')">The Pouch</button>
+        <button class="tab-btn" onclick="switchTab('orders')">The Scrolls</button>
+        <button id="close-cart" style="margin-left:auto; cursor:pointer; background:none; border:none; font-weight:bold;">✕</button>
+    </div>
+
+    <div id="cart-tab" class="tab-content">
+        <div id="cart-list"></div>
+        <div class="total-row">
+            <span class="label">Total Tithe:</span>
+            <span class="value"><span id="total-cost">0</span>G</span>
         </div>
-    </header>
+        <button id="checkout-btn">Seal the Deal</button>
+    </div>
 
-    <main class="shop-container">
-        <section class="inventory-section">
-            <div class="search-sticky-wrapper">
-                <input type="text" id="shop-search" placeholder="Search gear..." oninput="renderShop()">
-            </div>
-            <h2 class="section-title">Available Loot</h2>
-            <div id="shop-floor"></div>
-        </section>
+    <div id="orders-tab" class="tab-content" style="display:none;">
+        <h3 style="font-family:'MedievalSharp'; color:#2c1b0e;">Active Contracts</h3>
+        <div id="order-list"></div>
+    </div>
+</aside>
 
-        <section id="cart-section">
-            <hr style="border: 1px solid var(--gold); margin: 20px 0;">
-            <div id="order-tracking">
-                <h3 class="section-title" style="font-size: 1rem;">Active Deliveries</h3>
-                <div id="order-list">
-                    <p style="font-size: 0.8rem; opacity: 0.5;">No active shipments...</p>
-                </div>
-            </div>
+<script src="js/data.js"></script>
+<script src="js/cart.js"></script>
+<script src="js/shop.js"></script>
+<script src="js/orders.js"></script>
+<script src="js/ui.js"></script>
 
-            <h2 class="section-title">Your Pouch</h2>
-            <div id="cart-list">
-                </div>
-            
-            <div class="cart-footer">
-                <p class="total-text">Total: <span id="total-cost">0</span>G</p>
-                <div class="cart-actions">
-                    <button class="btn-checkout" onclick="checkout()">Purchase</button>
-                    <button class="btn-clear" onclick="clearCart()">Empty</button>
-                </div>
-            </div>
-        </section>
-    </main>
-    
-    <footer>
-        <div class="footer-content">
-            <p>&copy; 2026 The Gilded Goblet | <span class="gold-text">Adventurer's Choice Merchant</span></p>
-            <p><small>Safe travels, wanderer. May your gold stay heavy and your blade stay sharp.</small></p>
-        </div>
-    </footer>
-
-    <script src="script.js"></script>
 </body>
 </html>
